@@ -7,11 +7,14 @@ export default function useControlUnit({ tscEnabled, rst: resetPin, IR, FR, TSC,
     const flag = getBinary(FR)
     const cycleCounter = useMemo(() => getBinary(TSC.slice(-3)), [TSC])
 
+    // Unbekannte Opcodes (z. B. 1001) haben keinen Microcode und verhalten sich wie NOP
+    const microcode = MICROCODE[instruction + flag] ?? MICROCODE['0000' + flag]
+
     const prevCycleRef = useRef(cycleCounter)
 
     useEffect(() => {
         if (resetPin) {
-            const q = tscEnabled ? MICROCODE[instruction + flag][0] : []
+            const q = tscEnabled ? microcode[0] : []
             setControlFlags(q)
             prevCycleRef.current = cycleCounter
             return
@@ -20,7 +23,7 @@ export default function useControlUnit({ tscEnabled, rst: resetPin, IR, FR, TSC,
 
         if (prevCycleRef.current !== cycleCounter) {
             const t = parseInt(cycleCounter, 2)
-            const q = MICROCODE[instruction + flag][t] ?? []
+            const q = microcode[t] ?? []
             setControlFlags(q)
             prevCycleRef.current = cycleCounter
         }

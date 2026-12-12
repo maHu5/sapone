@@ -60,7 +60,7 @@ export function alu(aBits, bBits, op) {
     } else if (op === 'sub') {
         const diff = a - b
         result = diff & 0xff
-        carry = diff < 0 ? true : false // Borrow = true when negative
+        carry = diff >= 0 // wie bei Ben Eater: Carry ist gesetzt, wenn KEIN Borrow entsteht (a >= b)
     }
     return { result: intToBoolArray(result), carry }
 }
