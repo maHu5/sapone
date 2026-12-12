@@ -78,23 +78,6 @@ function reducer(state, action) {
         return current
     }
 
-    if (action.type === 'reset') {
-        const current = { ...state }
-        current['BUS'] = { pins: intToBoolArray(0) }
-        current['PC'] = { pins: intToBoolArray(0) }
-        current['TSC'] = { pins: intToBoolArray(0) }
-        current['MAR'] = { pins: intToBoolArray(0) }
-        current['IR'] = { pins: intToBoolArray(0) }
-        current['REGA'] = { pins: intToBoolArray(0), zeroFlag: true }
-        current['REGB'] = { pins: intToBoolArray(0) }
-        current['ALU'] = { pins: intToBoolArray(0), carryFlag: false }
-        current['IO'] = { pins: intToBoolArray(0) }
-        current['RAM'] = { pins: [...current['MEMORY'].pins[boolArrayToInt(current['MAR'].pins)]] }
-        current['FR'] = { pins: Array(2).fill(false) }
-
-        return current
-    }
-
     if (action.type === 'subtraction') {
         const isSubtraction = action.on
 
@@ -137,7 +120,10 @@ function reducer(state, action) {
                     current['BUS'] = { pins: [...current['MEMORY'].pins[boolArrayToInt(current['MAR'].pins)]] }
                     break
                 case 'fi':
-                    current['FR'] = { pins: [current['ALU'].carryFlag, current['REGA'].zeroFlag] }
+                    // Zero kommt vom ALU-Ergebnis. REGA ist hier noch der alte Wert, weil 'fi' vor 'ai' läuft.
+                    current['FR'] = {
+                        pins: [current['ALU'].carryFlag, boolArrayToInt(current['ALU'].pins) === 0]
+                    }
                     break
                 case 'ai':
                 case 'bi':

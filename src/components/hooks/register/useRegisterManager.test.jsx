@@ -20,16 +20,15 @@ describe('useRegisterManager', () => {
                 rst: false
             })
         )
-        const { state, dispatch } = result.current
-        expect(state['BUS'].pins).toStrictEqual([false, false, false, false, false, false, false, false])
+        expect(result.current.state['BUS'].pins).toStrictEqual([false, false, false, false, false, false, false, false])
 
         act(() => {
-            dispatch({
-                type: 'process',
-                activePins: []
-            })
+            result.current.dispatch({ type: 'process', activePins: ['ce'] })
         })
-        expect(state['BUS'].pins).toStrictEqual([false, false, false, false, false, false, false, false])
+        act(() => {
+            result.current.dispatch({ type: 'process', activePins: ['co'] })
+        })
+        expect(result.current.state['BUS'].pins).toStrictEqual([false, false, false, false, false, false, false, true])
     })
 
     it('should be pure', () => {

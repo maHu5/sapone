@@ -110,6 +110,13 @@ describe('AluRegister', () => {
 
         const cNum = boolArrayToInt(c.result)
         expect(cNum).toEqual(240)
+        expect(c.carry).toBeTruthy()
+    })
+
+    it('should test alu sub with borrow (5 - 10), carry is cleared', () => {
+        const c = alu(intToBoolArray(5), intToBoolArray(10), 'sub')
+
+        expect(boolArrayToInt(c.result)).toEqual(251) // 5 - 10 + 256
         expect(c.carry).toBeFalsy()
     })
 
@@ -157,7 +164,7 @@ describe('AluRegister', () => {
         expect(aNum).toEqual(10)
         expect(bNum).toEqual(10)
         expect(cNum).toEqual(0)
-        expect(result.current.state['ALU'].carryFlag).toBeFalsy()
+        expect(result.current.state['ALU'].carryFlag).toBeTruthy()
 
         act(() => {
             result.current.dispatch({
