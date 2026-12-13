@@ -3,10 +3,38 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>sapone</title>
+
+        <title>SAP-1 Simulator – Ben Eater's 8-bit Computer in your Browser</title>
+        <meta
+            name="description"
+            content="Interactive SAP-1 simulator: watch registers, bus, ALU and control unit work live in your browser. Run programs step by step. Inspired by Ben Eater's 8-bit computer."
+        />
+        <link rel="canonical" href="https://mahu5.github.io/sapone/" />
+
+        <!-- Preview when the link is shared (Reddit, Discord, LinkedIn, ...) -->
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="SAP-1 Simulator in your Browser" />
+        <meta
+            property="og:description"
+            content="Ben Eater's 8-bit computer, interactive: bus, registers, ALU and microcode."
+        />
+        <meta property="og:url" content="https://mahu5.github.io/sapone/" />
+        <meta property="og:image" content="https://mahu5.github.io/sapone/app-overview.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+
+        <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     </head>
     <body>
-        <div id="root"></div>
+        <div id="root">
+            <!-- Fallback text for search engines and visitors without JavaScript.
+                 React replaces it as soon as the app starts. -->
+            <h1>SAP-1 Simulator</h1>
+            <p>
+                An interactive simulation of the SAP-1 (Simple As Possible) computer, inspired by Ben Eater. Watch the
+                registers, the bus, the ALU and the control unit work, and run programs step by step.
+            </p>
+            <p>This app needs JavaScript. Please enable it in your browser.</p>
+        </div>
         <script type="module" src="/src/main.jsx"></script>
     </body>
 </html>
