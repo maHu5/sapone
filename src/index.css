@@ -44,3 +44,14 @@ h1 {
     font-size: 1.2rem;
     margin-bottom: 0.25em;
 }
+
+.build-info {
+    margin-top: 8px;
+    font-size: 0.7rem;
+    color: #999;
+    text-align: right;
+}
+
+.build-info a {
+    color: inherit;
+}
