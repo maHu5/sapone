@@ -2,6 +2,8 @@
 
 ![Application Preview](screenshots/app-overview.png)
 
+[![Tests](https://github.com/maHu5/sapone/actions/workflows/test.yml/badge.svg)](https://github.com/maHu5/sapone/actions/workflows/test.yml)
+
 An **interactive web simulation** of the **SAP-1 (Simple As Possible Computer)**, inspired by **Ben Eater**.
 It shows the core ideas of computer architecture (registers, bus, control logic, ALU) directly in the browser,
 and lets you watch a program run **step by step**.
