@@ -66,32 +66,3 @@ export function alu(aBits, bBits, op) {
 }
 
 export const getBinary = (bits) => bits.map((v) => (v ? '1' : '0')).join('')
-
-export function darkenColor(color, amount = 0.5) {
-    // Supports HEX or RGB(a)
-    let r, g, b
-
-    if (color.startsWith('#')) {
-        const bigint = parseInt(color.slice(1), 16)
-        if (color.length === 4) {
-            r = ((bigint >> 8) & 0xf) * 17
-            g = ((bigint >> 4) & 0xf) * 17
-            b = (bigint & 0xf) * 17
-        } else {
-            r = (bigint >> 16) & 255
-            g = (bigint >> 8) & 255
-            b = bigint & 255
-        }
-    } else if (color.startsWith('rgb')) {
-        const parts = color.match(/[\d.]+/g).map(Number)
-        ;[r, g, b] = parts
-    } else {
-        // fallback
-        return color
-    }
-
-    r = Math.round(r * amount)
-    g = Math.round(g * amount)
-    b = Math.round(b * amount)
-    return `rgb(${r}, ${g}, ${b})`
-}

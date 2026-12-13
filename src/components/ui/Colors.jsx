@@ -1,5 +1,4 @@
-import React, { createContext, useContext, useMemo } from 'react'
-import PropTypes from 'prop-types'
+import { createContext, useContext } from 'react'
 
 // Default color palette for modules / LED groups
 export const DefaultColors = {
@@ -45,19 +44,8 @@ export const DefaultColors = {
     disabled: '#555'
 }
 
-// React context so components can override or extend colors
+// React context holding the color palette
 export const ColorsContext = createContext(DefaultColors)
-
-// Provider: pass `colors` object to override defaults
-export function ColorsProvider({ children, colors = {} }) {
-    const merged = useMemo(() => ({ ...DefaultColors, ...colors }), [colors])
-    return <ColorsContext.Provider value={merged}>{children}</ColorsContext.Provider>
-}
-
-ColorsProvider.propTypes = {
-    children: PropTypes.node.isRequired,
-    colors: PropTypes.objectOf(PropTypes.string)
-}
 
 // Hook: get colors map
 export function useColors() {
