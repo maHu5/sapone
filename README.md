@@ -123,6 +123,10 @@ The simulation logic lives in the hooks:
 - Enter programs as assembly text instead of bits
 - Save and load programs
 
+## License
+
+MIT, see [LICENSE](LICENSE).
+
 ## Repository
 
 [🚀 Sapone on GitHub](https://github.com/maHu5/sapone)
