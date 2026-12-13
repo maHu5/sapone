@@ -14,8 +14,7 @@
         "test": "vitest",
         "lint": "eslint .",
         "format": "prettier --write .",
-        "lint:fix": "eslint . --fix ",
-        "slides": "vite --config workshop/vite.config.js"
+        "lint:fix": "eslint . --fix "
     },
     "dependencies": {
         "classnames": "^2.5.1",
@@ -40,7 +39,6 @@
         "globals": "^16.5.0",
         "jsdom": "^27.4.0",
         "prettier": "^3.9.10",
-        "reveal.js": "^5.2.1",
         "vite": "^7.3.7",
         "vitest": "^4.1.12"
     }
