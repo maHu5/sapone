@@ -22,6 +22,7 @@ import useRegisterManager from './components/hooks/useRegisterManager'
 import useControlUnit from './components/hooks/useControlUnit'
 import RamMonitor from './components/modules/RamMonitor'
 import System from './components/modules/System'
+import BuildInfo from './components/modules/BuildInfo'
 import Lightbox from './components/ui/ram/Lightbox'
 
 function App() {
@@ -196,6 +197,8 @@ function App() {
                     />
                 </Lightbox>
             </Activity>
+
+            <BuildInfo />
         </main>
     )
 }

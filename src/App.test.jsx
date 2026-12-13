@@ -12,4 +12,10 @@ describe('something truthy and falsy', () => {
         expect(screen.getByRole('main')).toBeInTheDocument()
         screen.debug()
     })
+
+    it('shows the build info', () => {
+        render(<App />)
+
+        expect(screen.getByText(/^v\d+\.\d+\.\d+/)).toBeInTheDocument()
+    })
 })
