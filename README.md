@@ -34,13 +34,13 @@ npm run dev      # starts the app on http://localhost:5174
 
 Other scripts:
 
-| Command           | What it does                      |
-| ----------------- | --------------------------------- |
-| `npm test`        | run the tests (Vitest)            |
-| `npm run lint`    | check the code with ESLint        |
-| `npm run format`  | format the code with Prettier     |
-| `npm run build`   | production build into `./build`   |
-| `npm run preview` | serve the production build        |
+| Command           | What it does                    |
+| ----------------- | ------------------------------- |
+| `npm test`        | run the tests (Vitest)          |
+| `npm run lint`    | check the code with ESLint      |
+| `npm run format`  | format the code with Prettier   |
+| `npm run build`   | production build into `./build` |
+| `npm run preview` | serve the production build      |
 
 ---
 
