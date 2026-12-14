@@ -80,6 +80,6 @@ export default function useControls() {
             setControlFlags,
             getActiveControlFlags
         }),
-        [cue, rst, controlFlags, setCmd, clearControlFlags, setControlFlags, getActiveControlFlags]
+        [cue, rst, controlFlags, setCmd, toggleCmd, clearControlFlags, setControlFlags, getActiveControlFlags]
     )
 }

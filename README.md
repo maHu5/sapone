@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/maHu5/sapone/actions/workflows/test.yml/badge.svg)](https://github.com/maHu5/sapone/actions/workflows/test.yml)
 
-![Application Preview](screenshots/app-overview.png)
+![Application Preview](public/app-overview.png)
 
 An **interactive web simulation** of the **SAP-1 (Simple As Possible Computer)**, inspired by **Ben Eater**.
 It shows the core ideas of computer architecture (registers, bus, control logic, ALU) directly in the browser,
@@ -25,7 +25,7 @@ and lets you watch a program run **step by step**.
 
 ## Getting started
 
-You need a current Node.js (Vite 7 requires 20.19+ or 22.12+).
+You need a current Node.js (Vite 7 requires 20.19+ or 22.12+). With nvm, `nvm use` picks the version from `.nvmrc`.
 
 ```bash
 npm install

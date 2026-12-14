@@ -27,7 +27,7 @@ export default function useControlUnit({ tscEnabled, rst: resetPin, IR, FR, TSC,
             setControlFlags(q)
             prevCycleRef.current = cycleCounter
         }
-    }, [instruction, cycleCounter, resetPin, tscEnabled, setControlFlags])
+    }, [cycleCounter, resetPin, tscEnabled, microcode, setControlFlags])
 
     return {}
 }
