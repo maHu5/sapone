@@ -1,0 +1,22 @@
+version: 2
+updates:
+    - package-ecosystem: npm
+      directory: /
+      schedule:
+          interval: weekly
+      groups:
+          # all minor and patch updates in one pull request, major updates one by one
+          npm-minor-patch:
+              update-types:
+                  - minor
+                  - patch
+
+    - package-ecosystem: github-actions
+      directory: /
+      schedule:
+          interval: weekly
+      groups:
+          # e.g. upload-pages-artifact and deploy-pages have to be updated together
+          actions:
+              patterns:
+                  - '*'
