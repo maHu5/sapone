@@ -38,7 +38,6 @@ Ram.propTypes = {
     pins: PropTypes.arrayOf(PropTypes.bool).isRequired,
     isRamEditorOpen: PropTypes.bool,
     toggleRamEditor: PropTypes.func,
-    onClick: PropTypes.func,
     leftControl: PropTypes.node,
     rightControl: PropTypes.node
 }

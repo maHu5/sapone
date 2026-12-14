@@ -83,9 +83,7 @@ export function MemoryHeader() {
     )
 }
 
-export default function Memory({ ram = [], onToggle }) {
-    if (ram == null) return null
-
+export default function Memory({ ram, onToggle }) {
     const ram1 = ram.slice(0, 8)
     const ram2 = ram.slice(8)
 

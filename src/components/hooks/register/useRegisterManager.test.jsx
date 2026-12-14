@@ -2,7 +2,7 @@ import React, { StrictMode } from 'react'
 
 import { describe, it, expect, vi } from 'vitest'
 import { renderHook, act } from '@testing-library/react'
-import useRegisterManager from '../useRegisterManager'
+import useRegisterManager, { reducer, initialState } from '../useRegisterManager'
 import { boolArrayToInt, intToBoolArray } from '../helper'
 
 const dummyCntl = () => []
@@ -15,7 +15,8 @@ describe('useRegisterManager', () => {
         const { result } = renderHook(() =>
             useRegisterManager({
                 clock: false,
-                controlFlags: [],
+                su: false,
+                tscEnabled: false,
                 getActiveControlFlags: dummyCntl,
                 rst: false
             })
@@ -29,6 +30,16 @@ describe('useRegisterManager', () => {
             result.current.dispatch({ type: 'process', activePins: ['co'] })
         })
         expect(result.current.state['BUS'].pins).toStrictEqual([false, false, false, false, false, false, false, true])
+    })
+
+    it('names the unknown control pin in the error message', () => {
+        const action = { type: 'process', activePins: ['xyz'] }
+
+        expect(() => reducer(initialState, action)).toThrow('Unknown control pin: xyz')
+    })
+
+    it('names the unknown action type in the error message', () => {
+        expect(() => reducer(initialState, { type: 'foo' })).toThrow('Unknown action: foo')
     })
 
     it('should be pure', () => {
@@ -47,7 +58,8 @@ describe('useRegisterManager', () => {
             initialProps: {
                 param: {
                     clock: false,
-                    controlFlags: [],
+                    su: false,
+                    tscEnabled: false,
                     getActiveControlFlags: dummyCntl,
                     rst: false
                 }
@@ -72,7 +84,8 @@ describe('useRegisterManager', () => {
             initialProps: {
                 param: {
                     clock: false,
-                    controlFlags: [],
+                    su: false,
+                    tscEnabled: false,
                     getActiveControlFlags: mockCntl1,
                     rst: false
                 }
@@ -96,7 +109,8 @@ describe('useRegisterManager', () => {
         const { result } = renderHook(() =>
             useRegisterManager({
                 clock: false,
-                controlFlags: [],
+                su: false,
+                tscEnabled: false,
                 getActiveControlFlags: dummyCntl,
                 rst: false
             })
@@ -114,7 +128,8 @@ describe('useRegisterManager', () => {
         const { result } = renderHook(() =>
             useRegisterManager({
                 clock: false,
-                controlFlags: [],
+                su: false,
+                tscEnabled: false,
                 getActiveControlFlags: dummyCntl,
                 rst: false
             })
@@ -135,7 +150,8 @@ describe('useRegisterManager', () => {
         const { result } = renderHook(() =>
             useRegisterManager({
                 clock: false,
-                controlFlags: [],
+                su: false,
+                tscEnabled: false,
                 getActiveControlFlags: dummyCntl,
                 rst: false
             })
@@ -165,7 +181,8 @@ describe('useRegisterManager', () => {
         const { result } = renderHook(() =>
             useRegisterManager({
                 clock: false,
-                controlFlags: [],
+                su: false,
+                tscEnabled: false,
                 getActiveControlFlags: dummyCntl,
                 rst: false
             })
@@ -192,7 +209,8 @@ describe('useRegisterManager', () => {
         const { result } = renderHook(() =>
             useRegisterManager({
                 clock: false,
-                controlFlags: [],
+                su: false,
+                tscEnabled: false,
                 getActiveControlFlags: dummyCntl,
                 rst: false
             })
@@ -223,7 +241,8 @@ describe('useRegisterManager', () => {
         const { result } = renderHook(() =>
             useRegisterManager({
                 clock: false,
-                controlFlags: [],
+                su: false,
+                tscEnabled: false,
                 getActiveControlFlags: dummyCntl,
                 rst: false
             })
@@ -253,7 +272,8 @@ describe('useRegisterManager', () => {
         const { result } = renderHook(() =>
             useRegisterManager({
                 clock: false,
-                controlFlags: [],
+                su: false,
+                tscEnabled: false,
                 getActiveControlFlags: dummyCntl,
                 rst: false
             })
@@ -286,7 +306,8 @@ describe('useRegisterManager', () => {
         const { result } = renderHook(() =>
             useRegisterManager({
                 clock: false,
-                controlFlags: [],
+                su: false,
+                tscEnabled: false,
                 getActiveControlFlags: dummyCntl,
                 rst: false
             })
@@ -319,7 +340,8 @@ describe('useRegisterManager', () => {
         const { result } = renderHook(() =>
             useRegisterManager({
                 clock: false,
-                controlFlags: [],
+                su: false,
+                tscEnabled: false,
                 getActiveControlFlags: dummyCntl,
                 rst: false
             })
@@ -365,7 +387,8 @@ describe('useRegisterManager', () => {
             initialProps: {
                 param: {
                     clock: false,
-                    controlFlags: [],
+                    su: false,
+                    tscEnabled: false,
                     getActiveControlFlags: vi.fn(() => []),
                     rst: false
                 }
@@ -376,7 +399,8 @@ describe('useRegisterManager', () => {
         rerender({
             param: {
                 clock: true,
-                controlFlags: ['mi', 'ce', 'co'],
+                su: false,
+                tscEnabled: false,
                 getActiveControlFlags: getActiveControlFlagsT0,
                 rst: false
             }

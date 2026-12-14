@@ -10,7 +10,8 @@ describe('AluRegister', () => {
         const { result } = renderHook(() =>
             useRegisterManager({
                 clock: false,
-                controlFlags: [],
+                su: false,
+                tscEnabled: false,
                 getActiveControlFlags: dummyCntl,
                 rst: false
             })
@@ -42,7 +43,8 @@ describe('AluRegister', () => {
         const { result } = renderHook(() =>
             useRegisterManager({
                 clock: false,
-                controlFlags: [],
+                su: false,
+                tscEnabled: false,
                 getActiveControlFlags: dummyCntl,
                 rst: false
             })
@@ -124,7 +126,8 @@ describe('AluRegister', () => {
         const { result } = renderHook(() =>
             useRegisterManager({
                 clock: false,
-                controlFlags: [],
+                su: false,
+                tscEnabled: false,
                 getActiveControlFlags: dummyCntl,
                 rst: false
             })
