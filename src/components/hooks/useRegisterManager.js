@@ -3,7 +3,7 @@ import { alu, boolArrayToInt, intToBoolArray } from './helper'
 
 const MAX_TSTATE = 4 // z. B. T0–T8 wie beim SAP-1
 
-const initialState = {
+export const initialState = {
     BUS: { pins: Array(8).fill(false) },
     PC: { pins: Array(8).fill(false) },
     MAR: { pins: Array(8).fill(false) },
@@ -39,7 +39,7 @@ const actionOrder = [
     'ri'
 ]
 
-function reducer(state, action) {
+export function reducer(state, action) {
     if (action.type === 'incTSC') {
         const current = { ...state }
         const val = (boolArrayToInt(current['TSC'].pins) + 1) % (MAX_TSTATE + 1)
@@ -175,7 +175,7 @@ function reducer(state, action) {
                     }
                     break
                 default:
-                    throw Error('Unknown action: ' + action.type + ':', pin)
+                    throw Error('Unknown control pin: ' + pin)
             }
         })
 

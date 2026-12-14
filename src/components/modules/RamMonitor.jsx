@@ -30,9 +30,7 @@ function RamMonitor({ ram: initialRam, onSave, onCancel, opened }) {
                 <h2>RAM Monitor</h2>
             </div>
 
-            <div className="ram-monitor-content">
-                <Memory ram={ram} onToggle={onToggle} />
-            </div>
+            <div className="ram-monitor-content">{ram && <Memory ram={ram} onToggle={onToggle} />}</div>
 
             <div className="ram-monitor-footer">
                 <div className="assembly">
