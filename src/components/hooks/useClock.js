@@ -7,6 +7,13 @@ export default function useClock({ hlt = false } = {}) {
     const [isRunning, setIsRunning] = useState(false)
     const intervalRef = useRef(null)
 
+    // HLT stops also the clock, so "Run" is switched off
+    const [prevHlt, setPrevHlt] = useState(hlt)
+    if (hlt !== prevHlt) {
+        setPrevHlt(hlt)
+        if (hlt) setIsRunning(false)
+    }
+
     // main clock tick
     useEffect(() => {
         if (!isRunning) {
