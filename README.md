@@ -25,7 +25,7 @@ and lets you watch a program run **step by step**.
 
 ## Getting started
 
-You need a current Node.js (Vite 7 requires 20.19+ or 22.12+). With nvm, `nvm use` picks the version from `.nvmrc`.
+You need a current Node.js (22.12 or newer, required by Vitest 5). With nvm, `nvm use` picks the version from `.nvmrc`.
 
 ```bash
 npm install
