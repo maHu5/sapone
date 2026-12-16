@@ -30,6 +30,13 @@ export default defineConfig({
         // run tests in jsdom environment
         environment: 'jsdom',
         // global test setup
-        setupFiles: './tests/setup.js'
+        setupFiles: './tests/setup.js',
+        // npm run coverage
+        coverage: {
+            provider: 'v8',
+            include: ['src/**/*.{js,jsx}'],
+            exclude: ['src/**/*.test.{js,jsx}', 'src/main.jsx'],
+            reporter: ['text', 'html']
+        }
     }
 })

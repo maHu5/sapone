@@ -30,3 +30,6 @@ build
 # Vite Cache
 .vite/
 node_modules/.vite/
+
+# Test coverage
+coverage
