@@ -7,7 +7,7 @@ import { defineConfig } from 'eslint/config'
 
 export default defineConfig([
     {
-        ignores: ['build/**', 'dist/**']
+        ignores: ['build/**', 'dist/**', 'coverage/**']
     },
     {
         files: ['**/*.{js,mjs,cjs,jsx}'],

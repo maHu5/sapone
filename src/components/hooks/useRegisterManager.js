@@ -94,7 +94,7 @@ export function reducer(state, action) {
 
     if (action.type === 'process') {
         const current = { ...state }
-        const sortedActivePins = action.activePins.sort((a, b) => actionOrder.indexOf(a) - actionOrder.indexOf(b))
+        const sortedActivePins = [...action.activePins].sort((a, b) => actionOrder.indexOf(a) - actionOrder.indexOf(b))
         let subtraction = false
         sortedActivePins.forEach((pin) => {
             switch (pin) {
